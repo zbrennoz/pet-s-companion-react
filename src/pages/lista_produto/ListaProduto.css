@@ -1,0 +1,29 @@
+.prod_banner {
+    height: min(35vw, 360px);
+    min-height: 220px;
+    background: url('../../assets/img/banner_3.png') center / cover no-repeat;
+}
+
+.prod_container {
+    padding-bottom: 90px;
+}
+
+.prod_container .box_h2 h1 {
+    margin: 0;
+    font: 700 clamp(2rem, 4vw, 3rem) var(--fontLibre);
+}
+
+.prod_banner {
+    height: min(35vw, 360px);
+    min-height: 220px;
+    background: url('../../assets/img/banner_3.png') center / cover no-repeat;
+}
+
+.prod_container {
+    padding-bottom: 90px;
+}
+
+.prod_container .box_h2 h1 {
+    margin: 0;
+    font: 700 clamp(2rem, 4vw, 3rem) var(--fontLibre);
+}
