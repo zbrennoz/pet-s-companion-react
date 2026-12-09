@@ -124,6 +124,25 @@ button:hover {
     opacity: 0.9;
 }
 
+/* patas */
+
+.pata_esquerda, img{
+    display: flex;
+   justify-content: first baseline;
+   /* margin-top: 40px; */
+}
+
+.pata_direita {
+    /* top: 20px;
+    right: 20px;
+    width: 100px; */
+    /* margin-top: 25px;
+    margin-left: 676px; */
+    display: flex;
+    justify-content: end;
+    
+}
+
 /* ---------- Celular (até 768px): colunas viram uma embaixo da outra ---------- */
 @media (max-width: 768px) {
     .login_container {

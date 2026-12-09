@@ -1,6 +1,46 @@
 import './Home.css'
 
+import cachorroBanho from '../../assets/img/banho2.0.png'
+import gatoBanho from '../../assets/img/screen 67.png'
+import produtoService from '../../services/produtoServices';
+import { useEffect, useState } from 'react';
+import type { Produto } from '../../types/Produto';
+import { URL_API } from '../../services/api';
+import Card from '../../components/card/Card';
+import { Link } from 'react-router-dom';
+
 export default function Home() {
+    const [produtos, setProdutos] = useState<Produto[]>([]);
+    const [carregando, setCarregando] = useState(true);
+    const [erro, setErro] = useState('');
+
+    useEffect(() => {
+
+        let ativo = true;
+
+        produtoService.listar()
+            .then((dados) => {
+                if (ativo) {
+                    console.log(dados)
+                    setProdutos(dados.filter((produto) => produto.ativo));
+                }
+            })
+            .catch(() => {
+                if (ativo) {
+                    setErro('Não foi possível carregar os produtos.');
+                }
+            })
+            .finally(() => {
+                if (ativo) {
+                    setCarregando(false);
+                }
+            });
+
+        return () => {
+            ativo = false;
+        };
+    }, []);
+
     return (
         <main>
             <h1>Página inicial Pet's Companion</h1>
@@ -31,45 +71,30 @@ export default function Home() {
                         </div>
                     </div>
                     <div className="box_img_banner">
-                        <img src="../img/banho2.0.png" alt="atendentes com cachorro" />
-                        <img src="../img/screen 67.png" alt="gato no banho e tosa" />
+                        <img src={cachorroBanho} alt="atendentes com cachorro" />
+                        <img src={gatoBanho} alt="gato no banho e tosa" />
                     </div>
                 </div>
             </section>
             <section className="home_container home_produtos">
                 <h2>Produtos Selecionados para o Bem-Estar do Seu Pet</h2>
                 <div className="container_produtos">
-                    <div className="card_produto">
-                        <img src="../img/ração.png" alt="ração premium" />
-                        <span className="estrelas">★★★★★</span>
-                        <h3>Combo Divertido: Conto Tranquilo &amp; Brilho</h3>
-                        <p>Brinquedos e cuidados para deixar o seu pet feliz.</p>
-                        <small className="preco_antigo">R$ 79,90</small>
-                        <span className="preco">R$ 64,50</span>
-                        <a href="">Comprar</a>
-                    </div>
-                    <div className="card_produto">
-                        <img src="../img/shampoo.png" alt="shampoo e condicionador" />
-                        <span className="estrelas">★★★★★</span>
-                        <h3>Combo Divertido: Conto Tranquilo &amp; Brilho</h3>
-                        <p>Brinquedos e cuidados para deixar o seu pet feliz.</p>
-                        <small className="preco_antigo">R$ 79,90</small>
-                        <span className="preco">R$ 64,50</span>
-                        <a href="">Comprar</a>
-                    </div>
-                    <div className="card_produto">
-                        <img src="../img/brinquedos.png" alt="brinquedos para pets" />
-                        <span className="estrelas">★★★★★</span>
-                        <h3>Combo Divertido: Conto Tranquilo &amp; Brilho</h3>
-                        <p>Brinquedos e cuidados para deixar o seu pet feliz.</p>
-                        <small className="preco_antigo">R$ 79,90</small>
-                        <span className="preco">R$ 64,50</span>
-                        <a href="">Comprar</a>
-                    </div>
+                    {produtos.slice(0, 3).map((produto) => (
+                        <Card
+                            id={produto.id}
+                            key={produto.id}
+                            imagem={`${URL_API}${produto.imagem}`}
+                            nome={produto.nome}
+                            descricao={produto.descricaoCurta}
+                            preco={produto.preco}
+                            precoOriginal={produto.precoOriginal}
+                            avaliacao={produto.avaliacao}
+                        />
+                    ))}
                 </div>
-                <a href="produtos.html" className="link_todos">
+                <Link to='/produtos' className="link_todos">
                     Ver todos os produtos
-                </a>
+                </Link>
             </section>
         </main>
 

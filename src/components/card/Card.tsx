@@ -1,30 +1,52 @@
+import { Link } from 'react-router-dom';
 import './Card.css';
 
 type CardProps = {
+    id: number;
     imagem: string;
     nome: string;
     descricao: string;
-    precoPorKg: number;
+    preco: number;
+    precoOriginal: number;
+    avaliacao: number;
 };
 
 export default function Card({
+    id,
     imagem,
     nome,
     descricao,
-    precoPorKg,
+    preco,
+    precoOriginal,
+    avaliacao
 }: CardProps) {
-    const preco = precoPorKg.toLocaleString('pt-BR', {
+    const precoFormatado = preco.toLocaleString('pt-BR', {
         style: 'currency',
         currency: 'BRL',
     });
+
+    const precoOriginalFormatado = precoOriginal != null
+        ? precoOriginal.toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        })
+        : null;
     return (
- <article className="prod_card">
- <img className="prod_card_imagem" src={imagem} alt={nome} />
- <div className="prod_card_conteudo">
- <h2>{nome}</h2>
- <p className="prod_card_descricao">{descricao}</p>
- <p className="prod_card_preco">{preco} / kg</p>
- </div>
- </article>
- );
- }
+
+
+        <div className="card_produto">
+            <img
+                src={imagem}
+                alt={nome}
+            />
+
+            <span className="estrelas">{'★'.repeat(avaliacao)}</span>
+
+            <h3>{nome}</h3>
+            <p>{descricao}</p>
+            <small className="preco_antigo">{precoOriginalFormatado}</small>
+            <span className="preco">{precoFormatado}</span>
+            <Link to={`/detalhesProduto/${id}`}>Comprar</Link>
+        </div>
+    );
+}

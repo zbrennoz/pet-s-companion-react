@@ -1,13 +1,70 @@
 import './detProdutos.css'
+import logo from '../../assets/img/Background+Shadow (1) copy.svg'
+import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import type { Produto } from '../../types/Produto';
+import produtoService from '../../services/produtoServices';
+import { URL_API } from '../../services/api';
 
 export default function DetProdutos() {
+    const { id } = useParams();
+    const produtoId = Number(id);
+    const [produto, setProduto] = useState<Produto | null>(null);
+    const [erro, setErro] = useState('');
+
+    useEffect(() => {
+        if (!Number.isInteger(produtoId) || produtoId < 1) return;
+        let ativo = true;
+
+        produtoService.buscar(produtoId)
+            .then((item) => {
+                if (ativo) setProduto(item);
+            })
+            .catch(() => {
+                if (ativo) setErro('Produto não encontrado ou API indisponível.');
+            });
+
+        return () => {
+            ativo = false;
+        };
+    }, [produtoId]);
+
+    if (!Number.isInteger(produtoId) || produtoId < 1) {
+        return (
+            <main className="container">
+                <p>Produto inválido.</p>
+            </main>
+        );
+    }
+
+    if (!produto) {
+        return (
+            <main className="container">
+                <p role="status">{erro || 'Carregando produto...'}</p>
+            </main>
+        );
+    }
+
+    const precoFormatado = produto.preco.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+    });
+
+    const parcelado = produto.preco / 3
+
+    const precoParcelado = produto.preco != null
+        ? parcelado.toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        })
+        : null;
+
     return (
         <main>
             <header className="header">
                 <div className="container_header">
                     <div className="logo">
-                        {/* <span class="icon-paw">🐾</span> */}
-                        <img src="../img/Background+Shadow (1).svg" alt="logo" />
+                        <img src={logo} alt="logo" />
                         <strong>Pet's Companion</strong>
                     </div>
                     <nav className="nav">
@@ -18,41 +75,26 @@ export default function DetProdutos() {
                 </div>
             </header>
             <h1 className="titulo_oculto">
-                Página do produto Ração Natural Sabor Frango e Legumes
+                Página do produto {produto.nome}
             </h1>
             {/* PRODUTO */}
             <section className="produto_container produto">
                 <img
                     className="produto_imagem"
-                    src="../img/ração.png"
+                    src={`${URL_API}${produto.imagem}`}
                     alt="Embalagem da Ração Natural Sabor Frango e Legumes"
                 />
                 <div className="produto_info">
-                    <h2>Ração Natural Sabor Frango e Legumes</h2>
+                    <h2>{produto.nome}</h2>
                     <div className="produto_estrelas">
-                        <span className="estrelas">★★★★★</span>
-                        <span className="qtd_avaliacoes">(128 avaliações)</span>
+                        <span className="estrelas">{'★'.repeat(produto.avaliacao)}</span>
                     </div>
-                    <p className="produto_preco">R$ 149,90</p>
+                    <p className="produto_preco">{precoFormatado}</p>
                     <p className="produto_parcelas">
-                        ou 3x de <strong>R$ 49,97</strong>
+                        ou 3x de <strong>{precoParcelado}</strong>
                     </p>
                     <p className="produto_descricao">
-                        <strong>Ingredientes selecionados:</strong> Ingredientes adoneitos,
-                        produzidos a legumes e carnes miscelinizados, amentcar natural sabor.
-                        Frango ao e legumes.
-                    </p>
-                    <p className="produto_descricao">
-                        <strong>Alta digestibilidade:</strong> Ração natural, a meu cão e
-                        legumes e descansentos, alta digestibilidade.
-                    </p>
-                    <p className="produto_descricao">
-                        <strong>Rico em Ômega 3 e 6:</strong> Pontoaronto com superfície
-                        predicto, a legumes e reveras de consegro te ta.
-                    </p>
-                    <p className="produto_descricao">
-                        <strong>Sem corantes:</strong> Sem corantes, com refrilamente promovidos
-                        e antilemicais.
+                        {produto.descricaoLonga}
                     </p>
                     <a href="" className="botao_carrinho">
                         adicionar ao carrinho

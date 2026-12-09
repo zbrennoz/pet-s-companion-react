@@ -6,12 +6,12 @@ export default function Header() {
     return (
         <header className="home_cabecalho">
             <div className="home_container cabecalho_container">
-                <img src={logo} alt="logo Pet's Companion" />
+                <Link to='/Login'><img src={logo} alt="logo Pet's Companion" /></Link>
                 <input type="search" className="busca" placeholder="Buscar produtos..." />
                 <nav className="nav_cabecalho">
-                    <a href="index.html">Início</a>
-                    <a href="produtos.html">Produtos</a>
-                    <a href="">Contato</a>
+                      <Link to="/">Início</Link> 
+                    <Link to="/produtos">Produtos</Link>
+                    <Link to="https://www.instagram.com/petscompaniion?bqrl=MXNkMng2a2pqbWN0NA%3D%3D&utm_source=qr">Contato</Link>
                 </nav>
                 <a href="" className="carrinho">
                     🛒
