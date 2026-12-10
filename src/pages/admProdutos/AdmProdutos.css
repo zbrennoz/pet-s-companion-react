@@ -74,6 +74,7 @@
     background-color: #cccccc;
     border-radius: 8px;
     overflow: hidden;
+    cursor: pointer;
 }
 
 .caixa_imagem svg {

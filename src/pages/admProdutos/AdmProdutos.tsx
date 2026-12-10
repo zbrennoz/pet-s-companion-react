@@ -1,7 +1,124 @@
+import { useEffect, useState, type FormEvent } from 'react'
 import './AdmProdutos.css'
+import type { Produto, ProdutoRequest } from '../../types/Produto'
+import produtoService from '../../services/produtoServices'
+import type { Categoria } from '../../types/Categoria';
 
-export default function AdmProdutos() {
-    
+
+
+
+
+function AdmProdutos() {
+    const [produtos, setProdutos] = useState<Produto[]>([]);
+    const [categorias, setCategorias] = useState<Categoria[]>([]);
+    const [formulario, setFormulario] = useState<ProdutoRequest>(formulario)
+    const [arquivo, setArquivo] = useState<File | null>(null);
+    const [editandoId, setEditandoId] = useState<number | null>(null);
+    const [excluindo, setExcluindo] = useState<Produto | null>(null);
+    const [alterandoAtivo, setAlterandoAtivo] = useState<Produto | null>(null);
+    const [atualizandoAtivo, setAtualizandoAtivo] = useState(false);
+    const [erroAtivo, setErroAtivo] = useState("");
+    const [mensagemAtivo, setMensagemAtivo] = useState("");
+    const [erro, setErro] = useState('');
+    const [mensagem, setMensagem] = useState('');
+    const [salvando, setSalvando] = useState(false);
+
+    useEffect(() => {
+        if (!sessionStorage.getItem('token')) return;
+        Promise.all([produtoService.listar(), categoriaService.listar()])
+            .then(([lista, categoriasAPI]) => {
+                setProdutos(lista);
+                setCategorias(categoriasAPI);
+            })
+            .catch(() => setErro("Não foi possível carregar os dados."))
+    }, [])
+
+    function alterarCategoria(id: number) {
+        setFormulario((atual: { categoriaIds: number[]; }) => ({
+            ...atual,
+            categoriaIds: atual.categoriaIds.includes(id)
+                ? atual.categoriaIds.filter((valor: number) => valor !== id) 
+                : [...atual.categoriaIds, id]
+        }))
+    }
+
+    function limparFormulario() {
+        setFormulario(formulario);
+        setArquivo(null);
+        setEditandoId(null)
+        const campoArquivo = document.getElementById('img') as HTMLInputElement | null
+        if (campoArquivo) campoArquivo.value = '';
+    }
+
+    async function salvar(evento: FormEvent<HTMLFormElement>) {
+        evento.preventDefault();
+        setErro('');
+        setMensagem('');
+
+        if (formulario.categoriaIds.length === 0) {
+            setErro("Selecione ao menos um categoria.")
+            return;
+        }
+        setSalvando(true);
+
+        try {
+            const dados = {
+                ...formulario, nome: formulario.nome.trim(),
+                descricaoCurta: formulario.descricaoCurta.trim(),
+                descricaoLonga: formulario.descricaoLonga.trim(),
+                imagem: formulario.imagem.trim()
+            };
+
+            if (editandoId === null) {
+                if (!arquivo) {
+                    setErro("Selecione uma imagem para cadastrar o produto");
+                    return;
+                }
+                const novo = await produtoService.cadastrar(dados, arquivo);
+                setProdutos(anteriores => [...anteriores, novo]);
+                setMensagem('Produto Cadastrado!');
+            }
+            limparFormulario();
+        } catch {
+            setErro("Não foi possível salvar o produto!")
+        } finally {
+            setSalvando(false);
+        }
+    }
+
+    async function excluir() {
+        if (!excluindo) return;
+        try {
+            await produtoService.excluir(excluindo.id);
+            setProdutos(anteriores => anteriores.filter(item => item.id !== excluindo.id))
+            if (editandoId === excluindo.id) limparFormulario();
+            setMensagem("Produto excluído.");
+            setErro('')
+        } catch {
+            setErro("Não foi possível exluir o produto");
+        } finally {
+            setExcluindo(null);
+        }
+    }
+
+    async function confirmarAlteracaoAtivo() {
+        if(!alterandoAtivo || atualizandoAtivo) return;
+        const {id, ...dados} = alterandoAtivo;
+        setAtualizandoAtivo(true);
+        setErroAtivo("");
+        setMensagemAtivo("");
+        try{
+            const atualizado = await produtoService.atualizar   (id, {...dados, ativo: !dados.ativo})
+            setProdutos(anteriores => anteriores.map(item => item.id === id ? atualizado : item))
+            setMensagemAtivo(`Produto ${atualizado.ativo ? 'ativado' : 'inativado'}.`)
+        }catch{
+            setErroAtivo("Não foi possível alterar o status do produto.")
+        }finally{
+            setAtualizandoAtivo(false);
+            setAlterandoAtivo(null);
+        }
+    }
+
     return (
         <main className='main-admProdutos'>
             <h1 className="titulo_oculto">Página de cadastro de produtos</h1>
@@ -121,3 +238,5 @@ Sem corantes: ..."
 
     )
 }
+
+export default AdmProdutos
