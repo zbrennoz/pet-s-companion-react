@@ -1,4 +1,19 @@
-    .logo {
+html, body, #root {
+  min-height: 100vh;
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1; /* o main cresce e empurra o footer pra baixo */
+}
+
+
+  .logo {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -66,8 +81,26 @@ img {
     left: -9999px;
 }
 
+.container_header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+}
+
 .produto_container {
-    max-width: 900px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 40px 20px;
 }
@@ -76,9 +109,15 @@ img {
 
 .produto {
     display: flex;
+    gap: 60px;
+    align-items: center;   /* era flex-start */
+}
+
+/* .produto {
+    display: flex;
     gap: 30px;
     align-items: flex-start;
-}
+} */
 
 .produto_imagem {
     width: 45%;

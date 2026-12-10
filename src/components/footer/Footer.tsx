@@ -9,7 +9,7 @@ export default function Footer() {
                 <span>© 2026 Pet's Companion. Cuidado e carinho para o seu pet.</span>
                 <nav className="nav_footer">
                     {/* <a href="">Sobre nós</a> */}
-                    <Link to="https://www.instagram.com/petscompaniion?bqrl=MXNkMng2a2pqbWN0NA%3D%3D&utm_source=qr">Contato</Link>
+                    <Link to="https://www.instagram.com/petscompaniion?bqrl=MXNkMng2a2pqbWN0NA%3D%3D&utm_source=qr" target='_blank'>Contato</Link>
                 </nav>
             </div>
         </footer>

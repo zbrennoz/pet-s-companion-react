@@ -1,6 +1,6 @@
 import './detProdutos.css'
 import logo from '../../assets/img/Background+Shadow (1) copy.svg'
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import type { Produto } from '../../types/Produto';
 import produtoService from '../../services/produtoServices';
@@ -68,9 +68,9 @@ export default function DetProdutos() {
                         <strong>Pet's Companion</strong>
                     </div>
                     <nav className="nav">
-                        <a href="#" className="nav-link active">
+                        <Link to='/produtos' className="nav-link active">
                             Produtos
-                        </a>
+                        </Link>
                     </nav>
                 </div>
             </header>

@@ -11,7 +11,7 @@ export default function Header() {
                 <nav className="nav_cabecalho">
                       <Link to="/">Início</Link> 
                     <Link to="/produtos">Produtos</Link>
-                    <Link to="https://www.instagram.com/petscompaniion?bqrl=MXNkMng2a2pqbWN0NA%3D%3D&utm_source=qr">Contato</Link>
+                    <Link to="https://www.instagram.com/petscompaniion?bqrl=MXNkMng2a2pqbWN0NA%3D%3D&utm_source=qr" target="_blank">Contato</Link>
                 </nav>
                 <a href="" className="carrinho">
                     🛒

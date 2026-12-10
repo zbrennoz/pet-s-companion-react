@@ -1,6 +1,6 @@
 import './Home.css'
 
-import cachorroBanho from '../../assets/img/banho2.0.png'
+import cachorroBanho from '../../assets/img/banho2.0.jpeg'
 import gatoBanho from '../../assets/img/screen 67.png'
 import produtoService from '../../services/produtoServices';
 import { useEffect, useState } from 'react';
